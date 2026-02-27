@@ -1,0 +1,91 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1220;
+  --card: #1c2238;
+  --accent: #ff5d73;
+  --accent-2: #49dcb1;
+  --text: #e8ecff;
+  --muted: #a0a7c6;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1f2a4d, var(--bg));
+  color: var(--text);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  background: color-mix(in oklab, var(--card) 92%, black 8%);
+  border: 1px solid #364066;
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+h1, h2 { margin: 0 0 .6rem; }
+p { margin: 0.35rem 0; color: var(--muted); }
+
+.row { display: flex; align-items: center; gap: .6rem; }
+.row.wrap { flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+
+button, input {
+  border-radius: 9px;
+  border: 1px solid #4f5a84;
+  background: #2b3558;
+  color: var(--text);
+  padding: .55rem .8rem;
+}
+button:hover { border-color: var(--accent); cursor: pointer; }
+input[type="text"] { min-width: 320px; flex: 1; }
+
+.sequencer {
+  margin-top: 1rem;
+  display: grid;
+  gap: .45rem;
+}
+.seq-row {
+  display: grid;
+  grid-template-columns: 110px repeat(16, 1fr);
+  gap: .35rem;
+}
+.seq-label {
+  font-weight: 600;
+  color: #fff;
+  align-self: center;
+}
+.step {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #47517a;
+  border-radius: 5px;
+  background: #1a2038;
+}
+.step.active { background: var(--accent); }
+.step.playing { outline: 2px solid var(--accent-2); }
+
+#rockButtons button {
+  min-width: 165px;
+  background: linear-gradient(130deg, #314377, #612a57);
+}
+
+.xylophone {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(70px, 1fr));
+  gap: .5rem;
+}
+.xy-key {
+  height: 120px;
+  border-radius: 0 0 12px 12px;
+  border: 1px solid #53608f;
+  font-weight: 700;
+}

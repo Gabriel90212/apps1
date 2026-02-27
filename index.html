@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Rock Music Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.5.4/dist/speech-commands.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>🎸 AI Rock Music Lab</h1>
+        <p>Create beats, play rock instruments, jam on xylophone, and use free AI tools for text + voice to sound.</p>
+      </header>
+
+      <section class="card">
+        <div class="row between">
+          <h2>Rhythm Box (16-step Rock Drums)</h2>
+          <div class="row">
+            <button id="startTransport">▶ Start</button>
+            <button id="stopTransport">■ Stop</button>
+            <label>BPM <input id="bpm" type="range" min="70" max="180" value="120" /></label>
+            <span id="bpmValue">120</span>
+          </div>
+        </div>
+        <div id="sequencer" class="sequencer"></div>
+      </section>
+
+      <section class="card">
+        <h2>Rock Instruments</h2>
+        <div class="row wrap" id="rockButtons"></div>
+      </section>
+
+      <section class="card">
+        <h2>Xylophone</h2>
+        <div id="xylophone" class="xylophone"></div>
+      </section>
+
+      <section class="card">
+        <h2>AI #1: Text → Sound (Free, in-browser AI)</h2>
+        <p>Type a prompt like: <em>"dark heavy metal bass"</em> or <em>"happy bright xylophone"</em>.</p>
+        <div class="row wrap">
+          <input id="textPrompt" type="text" placeholder="Describe the sound you want..." />
+          <button id="loadAiText">Load AI</button>
+          <button id="generateFromText">Generate & Play</button>
+        </div>
+        <p id="textAiStatus">AI model not loaded.</p>
+      </section>
+
+      <section class="card">
+        <h2>AI #2: Voice → Instrument (Free speech AI)</h2>
+        <p>Speak words like <em>up/down/yes/no/left/right/stop/go</em>. AI maps them to instrument notes.</p>
+        <div class="row wrap">
+          <button id="loadVoiceAi">Load Voice AI</button>
+          <button id="startListening">Start Listening</button>
+          <button id="stopListening">Stop Listening</button>
+        </div>
+        <p id="voiceAiStatus">Voice AI not loaded.</p>
+      </section>
+    </main>
+  </body>
+</html>
